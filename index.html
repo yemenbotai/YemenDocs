@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اليمن الوثائقية | Yemen Docs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* الأساسيات */
+        :root {
+            --primary: #CE1126;
+            --secondary: #000;
+            --accent: #F7DC6F;
+            --light: #F8F9FA;
+            --dark: #343A40;
+            --gray: #6C757D;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Tahoma', 'Geneva', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            direction: rtl;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* الهيدر */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1545569341-9eb8b30979d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            margin-left: 15px;
+            color: var(--accent);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .tagline {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--accent);
+            font-weight: 300;
+        }
+        
+        /* شريط التنقل */
+        nav {
+            background-color: rgba(0, 0, 0, 0.85);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin: 0 10px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* الأقسام العامة */
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            color: var(--secondary);
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            display: inline-block;
+            padding-bottom: 10px;
+            position: relative;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+        }
+        
+        /* قسم حول الصفحة */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* قسم الوثائقيات */
+        .docs-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            background-color: #e9ecef;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .doc-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .doc-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .doc-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .doc-info {
+            padding: 20px;
+        }
+        
+        .doc-info h3 {
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .doc-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .watch-btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+        
+        .watch-btn:hover {
+            background-color: #a50d1e;
+        }
+        
+        /* قسم التواصل */
+        .contact-container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        
+        .contact-icon {
+            background-color: #f0f0f0;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            background-color: #a50d1e;
+        }
+        
+        /* الفوتر */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-col h3 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                background-color: rgba(0, 0, 0, 0.95);
+                width: 100%;
+                flex-direction: column;
+                padding: 20px;
+                text-align: center;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            section {
+                padding: 40px 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .docs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <i class="fas fa-video logo-icon"></i>
+                <h1>اليمن الوثائقية</h1>
+            </div>
+            <p class="tagline">نافذة على التاريخ والتراث والحضارة اليمنية الأصيلة</p>
+        </div>
+    </header>
+
+    <!-- شريط التنقل -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">اليمن الوثائقية</div>
+            <button class="mobile-menu-btn" id="menuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">الرئيسية</a></li>
+                <li><a href="#about">حول الصفحة</a></li>
+                <li><a href="#docs">الوثائقيات</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <section id="home">
+        <div class="container">
+            <div class="hero">
+                <h2 style="text-align: center; margin-bottom: 20px;">مرحباً بكم في اليمن الوثائقية</h2>
+                <p style="text-align: center; font-size: 1.2rem; max-width: 800px; margin: 0 auto 30px;">
+                    منصة متخصصة في عرض وإنتاج الوثائقيات التي تتناول تاريخ اليمن العريق، تراثه الثري، ومعالم حضارته الخالدة. نسلط الضوء على الجوانب الخفية والقصص الملهمة من أرض الحضارات.
+                </p>
+                <div style="text-align: center;">
+                    <a href="#docs" class="watch-btn" style="font-size: 1.1rem; padding: 12px 30px;">استكشف الوثائقيات</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم حول الصفحة -->
+    <section id="about" style="background-color: #fff;">
+        <div class="container">
+            <div class="section-title">
+                <h2>حول الصفحة</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3 style="margin-bottom: 20px; color: var(--secondary);">مهمتنا ورؤيتنا</h3>
+                    <p style="margin-bottom: 15px;">
+                        تأسست صفحة "اليمن الوثائقية" بهدف الحفاظ على التاريخ اليمني الأصيل ونشره عبر وسائل الإعلام الحديثة. نؤمن بأن فهم الماضي هو مفتاح بناء مستقبل أفضل.
+                    </p>
+                    <p style="margin-bottom: 15px;">
+                        نعمل على إنتاج وتجميع الوثائقيات التي تغطي كافة جوانب الحياة في اليمن عبر العصور، من تاريخ الممالك القديمة إلى تراث المناطق المختلفة وثقافاتها المتنوعة.
+                    </p>
+                    <p style="margin-bottom: 20px;">
+                        نلتزم بدقة المعلومة وجودة المحتوى، ونسعى لأن نكون المرجع الأول لكل باحث أو مهتم بالتاريخ والتراث اليمني.
+                    </p>
+                    <a href="https://www.facebook.com/YemenDocs" target="_blank" class="watch-btn">زر صفحتنا على فيسبوك</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="اليمن التاريخي">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الوثائقيات -->
+    <section id="docs">
+        <div class="container">
+            <div class="section-title">
+                <h2>الوثائقيات</h2>
+            </div>
+            
+            <div class="docs-filter">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="history">تاريخ</button>
+                <button class="filter-btn" data-filter="heritage">تراث</button>
+                <button class="filter-btn" data-filter="architecture">عمارة</button>
+                <button class="filter-btn" data-filter="nature">طبيعة</button>
+            </div>
+            
+            <div class="docs-grid">
+                <!-- وثائقي 1 -->
+                <div class="doc-card" data-category="history">
+                    <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="تاريخ اليمن القديم">
+                    <div class="doc-info">
+                        <h3>مملكة سبأ: أسرار من الماضي</h3>
+                        <div class="doc-meta">
+                            <span><i class="far fa-clock"></i> 45 دقيقة</span>
+                            <span>تاريخ</span>
+                        </div>
+                        <p>رحلة استكشافية في تاريخ مملكة سبأ العظيمة، سد مأرب وقصة الملكة بلقيس.</p>
+                        <a href="#" class="watch-btn">شاهد الوثائقي</a>
+                    </div>
+                </div>
+                
+                <!-- وثائقي 2 -->
+                <div class="doc-card" data-category="architecture">
+                    <img src="https://images.unsplash.com/photo-1585504231058-9f919a5d6d9f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="عمارة اليمن">
+                    <div class="doc-info">
+                        <h3>عمارة اليمن: بيوت الطين والقصور الحجرية</h3>
+                        <div class="doc-meta">
+                            <span><i class="far fa-clock"></i> 38 دقيقة</span>
+                            <span>عمارة</span>
+                        </div>
+                        <p>إطلالة على العمارة اليمنية الفريدة من بيوت صنعاء القديمة إلى قصور حضرموت.</p>
+                        <a href="#" class="watch-btn">شاهد الوثائقي</a>
+                    </div>
+                </div>
+                
+                <!-- وثائقي 3 -->
+                <div class="doc-card" data-category="heritage">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="تراث يمني">
+                    <div class="doc-info">
+                        <h3>القهوة اليمنية: من الجبال إلى العالم</h3>
+                        <div class="doc-meta">
+                            <span><i class="far fa-clock"></i> 32 دقيقة</span>
+                            <span>تراث</span>
+                        </div>
+                        <p>قصة البن اليمني الشهير ورحلة انتقاله من مرتفعات اليمن إلى كافة أنحاء العالم.</p>
+                        <a href="#" class="watch-btn">شاهد الوثائقي</a>
+                    </div>
+                </div>
+                
+                <!-- وثائقي 4 -->
+                <div class="doc-card" data-category="nature">
+                    <img src="https://images.unsplash.com/photo-1536152471326-642d74f8e8c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="طبيعة اليمن">
+                    <div class="doc-info">
+                        <h3>سقطرى: الجزيرة العجائبية</h3>
+                        <div class="doc-meta">
+                            <span><i class="far fa-clock"></i> 52 دقيقة</span>
+                            <span>طبيعة</span>
+                        </div>
+                        <p>رحلة إلى أرخبيل سقطرى، موطن أشجار الدم والنباتات الفريدة التي لا توجد في أي مكان آخر.</p>
+                        <a href="#" class="watch-btn">شاهد الوثائقي</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل -->
+    <section id="contact" style="background-color: #f8f9fa;">
+        <div class="container">
+            <div class="section-title">
+                <h2>تواصل معنا</h2>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>معلومات التواصل</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>العنوان</h4>
+                            <p>صفحة "اليمن الوثائقية" على منصة فيسبوك</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>البريد الإلكتروني</h4>
+                            <p>info@yemendocs.com (مثال)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </div>
+                        <div>
+                            <h4>فيسبوك</h4>
+                            <p><a href="https://www.facebook.com/YemenDocs" target="_blank">facebook.com/YemenDocs</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/YemenDocs" target="_blank" title="فيسبوك">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" target="_blank" title="تويتر">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" target="_blank" title="يوتيوب">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" target="_blank" title="إنستغرام">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>أرسل رسالة</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">الموضوع</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">الرسالة</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>اليمن الوثائقية</h3>
+                    <p>منصة متخصصة في عرض وإنتاج الوثائقيات التاريخية والتراثية عن اليمن. نهدف إلى حفظ التاريخ ونشره بأسلوب شيق وموثق.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>روابط سريعة</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 8px;"><a href="#home" style="color: #ddd; text-decoration: none;">الرئيسية</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#about" style="color: #ddd; text-decoration: none;">حول الصفحة</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#docs" style="color: #ddd; text-decoration: none;">الوثائقيات</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#contact" style="color: #ddd; text-decoration: none;">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>تابعنا</h3>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/YemenDocs" target="_blank" title="فيسبوك">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" target="_blank" title="تويتر">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" target="_blank" title="يوتيوب">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" target="_blank" title="إنستغرام">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; <span id="currentYear"></span> اليمن الوثائقية | Yemen Docs</p>
+                <p style="margin-top: 5px;">تم التصميم خصيصاً لصفحة الفيسبوك <a href="https://www.facebook.com/YemenDocs" target="_blank" style="color: var(--accent);">YemenDocs</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- الجافاسكريبت -->
+    <script>
+        // تنشيط القائمة المتنقلة
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+        
+        // إغلاق القائمة عند النقر على رابط
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+        
+        // فلترة الوثائقيات
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // إزالة النشط من جميع الأزرار
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // إضافة النشط للزر المحدد
+                this.classList.add('active');
+                
+                const filterValue = this.getAttribute('data-filter');
+                const docCards = document.querySelectorAll('.doc-card');
+                
+                docCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // إرسال نموذج التواصل
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('شكراً لك! تم استلام رسالتك بنجاح. سنتواصل معك قريباً.');
+            this.reset();
+        });
+        
+        // تحديث سنة حقوق النشر
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // تأثير التمرير السلس للروابط
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // إضافة تأثير التمرير لشريط التنقل
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.backgroundColor = 'rgba(0, 0, 0, 0.95)';
+                nav.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+            } else {
+                nav.style.backgroundColor = 'rgba(0, 0, 0, 0.85)';
+                nav.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
